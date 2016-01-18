@@ -20,9 +20,9 @@ endif
 PRODUCT_COPY_FILES += device/qcom/titanium_32/whitelistedapps.xml:system/etc/whitelistedapps.xml
 
 PRODUCT_PROPERTY_OVERRIDES += \
-       dalvik.vm.heapgrowthlimit=128m \
        dalvik.vm.heapminfree=6m \
        dalvik.vm.heapstartsize=14m
+$(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
 $(call inherit-product, device/qcom/common/common.mk)
 
 PRODUCT_NAME := titanium_32
@@ -46,6 +46,7 @@ ifneq ($(strip $(QCPATH)),)
     PRODUCT_BOOT_JARS += oem-services
     PRODUCT_BOOT_JARS += tcmiface
     PRODUCT_BOOT_JARS += dpmapi
+    PRODUCT_BOOT_JARS += com.qti.location.sdk
 endif
 
 # Audio configuration file
@@ -64,6 +65,7 @@ PRODUCT_COPY_FILES += \
     device/qcom/titanium_32/sound_trigger_mixer_paths.xml:system/etc/sound_trigger_mixer_paths.xml \
     device/qcom/titanium_32/sound_trigger_mixer_paths_wcd9306.xml:system/etc/sound_trigger_mixer_paths_wcd9306.xml \
     device/qcom/titanium_32/sound_trigger_mixer_paths_wcd9330.xml:system/etc/sound_trigger_mixer_paths_wcd9330.xml \
+    device/qcom/titanium_32/sound_trigger_mixer_paths_wcd9335.xml:system/etc/sound_trigger_mixer_paths_wcd9335.xml \
     device/qcom/titanium_32/sound_trigger_platform_info.xml:system/etc/sound_trigger_platform_info.xml \
     device/qcom/titanium_32/mixer_paths_wcd9330.xml:system/etc/mixer_paths_wcd9330.xml \
     device/qcom/titanium_32/mixer_paths_wcd9335.xml:system/etc/mixer_paths_wcd9335.xml \
