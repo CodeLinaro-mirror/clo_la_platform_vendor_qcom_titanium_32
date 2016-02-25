@@ -12,9 +12,8 @@ TARGET_USES_NQ_NFC := true
 # media_profiles and media_codecs xmls for titanium
 ifeq ($(TARGET_ENABLE_QC_AV_ENHANCEMENTS), true)
 PRODUCT_COPY_FILES += device/qcom/titanium_32/media/media_profiles_titanium.xml:system/etc/media_profiles.xml \
-                      device/qcom/titanium_32/media/media_profiles_8956.xml:system/etc/media_profiles_8956.xml \
                       device/qcom/titanium_32/media/media_codecs_titanium.xml:system/etc/media_codecs.xml \
-                      device/qcom/titanium_32/media/media_codecs_8956.xml:system/etc/media_codecs_8956.xml
+                      device/qcom/titanium_32/media/media_codecs_performance_titanium.xml:system/etc/media_codecs_performance.xml
 endif
 
 PRODUCT_COPY_FILES += device/qcom/titanium_32/whitelistedapps.xml:system/etc/whitelistedapps.xml
@@ -71,7 +70,7 @@ PRODUCT_COPY_FILES += \
     device/qcom/titanium_32/mixer_paths_wcd9335.xml:system/etc/mixer_paths_wcd9335.xml \
     device/qcom/titanium_32/mixer_paths_wcd9326.xml:system/etc/mixer_paths_wcd9326.xml \
     device/qcom/titanium_32/mixer_paths_qrd_skun.xml:system/etc/mixer_paths_qrd_skun.xml \
-    device/qcom/titanium_32/mixer_paths_qrd_sku3.xml:system/etc/mixer_paths_qrd_skun.xml \
+    device/qcom/titanium_32/mixer_paths_qrd_sku3.xml:system/etc/mixer_paths_qrd_sku3.xml \
     device/qcom/titanium_32/audio_platform_info.xml:system/etc/audio_platform_info.xml \
     device/qcom/titanium_32/audio_platform_info_extcodec.xml:system/etc/audio_platform_info_extcodec.xml
 
@@ -80,9 +79,6 @@ PRODUCT_PACKAGES += \
     AntHalService \
     libantradio \
     antradio_app
-
-PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
-    camera2.portability.force_api=1
 
 # NFC
 ifeq ($(strip $(TARGET_USES_NQ_NFC)),true)
