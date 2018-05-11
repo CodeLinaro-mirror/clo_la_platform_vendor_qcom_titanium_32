@@ -134,6 +134,11 @@ TARGET_COPY_OUT_VENDOR := vendor
 BOARD_PROPERTY_OVERRIDES_SPLIT_ENABLED := true
 endif
 
+#Disable Splash Screen for OpenQ 624
+ifeq ($(SD624_SOM_SUPPORT), true)
+DEFINES += BOOTLOADER_DISABLE_DISPLAY=1
+endif
+
 # Enable MDTP During Recovery
 TARGET_USE_MDTP := true
 
