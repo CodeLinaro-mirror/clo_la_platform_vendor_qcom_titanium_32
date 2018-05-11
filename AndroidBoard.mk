@@ -100,7 +100,11 @@ ifneq ($(wildcard kernel/msm-3.18),)
     ifeq ($(ENABLE_AB), true)
       LOCAL_SRC_FILES    := fstabs-3.18/fstab_AB_variant.qti
     else
-      LOCAL_SRC_FILES    := fstabs-3.18/fstab_non_AB_variant.qti
+        ifneq ($(SD624_SOM_SUPPORT), true)
+          LOCAL_SRC_FILES    := fstabs-3.18/fstab_non_AB_variant.qti
+        else
+          LOCAL_SRC_FILES    := fstabs-3.18/fstab_non_AB_variant_som.qti
+        endif
     endif
 else ifneq ($(wildcard kernel/msm-4.9),)
     ifeq ($(ENABLE_AB), true)
