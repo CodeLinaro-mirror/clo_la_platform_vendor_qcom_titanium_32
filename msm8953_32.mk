@@ -77,9 +77,11 @@ PRODUCT_COPY_FILES += \
     device/qcom/msm8953_32/seccomp/mediaextractor-seccomp.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediaextractor.policy
 
 # Vibrator
+ifneq ($(SD624_SOM_SUPPORT), true)
 PRODUCT_PACKAGES += \
     android.hardware.vibrator@1.0-impl \
     android.hardware.vibrator@1.0-service
+endif
 
 # Power
 PRODUCT_PACKAGES += \
@@ -91,6 +93,12 @@ PRODUCT_PACKAGES += \
 PRODUCT_BOOT_JARS += qcom.fmradio
 
 DEVICE_MANIFEST_FILE := device/qcom/msm8953_32/manifest.xml
+
+#Disable vibrator for OpenQ 624
+ifneq ($(SD624_SOM_SUPPORT), true)
+  DEVICE_MANIFEST_FILE += device/qcom/msm8953_32/vibrator.xml
+endif
+
 DEVICE_MATRIX_FILE   := device/qcom/common/compatibility_matrix.xml
 
 
