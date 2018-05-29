@@ -193,10 +193,18 @@ PRODUCT_COPY_FILES += \
     device/qcom/msm8953_32/msm_irqbalance_little_big.conf:$(TARGET_COPY_OUT_VENDOR)/etc/msm_irqbalance_little_big.conf
 
 #wlan driver
+ifneq ($(SD624_SOM_SUPPORT), true)
 PRODUCT_COPY_FILES += \
     device/qcom/msm8953_32/WCNSS_qcom_cfg.ini:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/WCNSS_qcom_cfg.ini \
     device/qcom/msm8953_32/WCNSS_qcom_wlan_nv.bin:persist/WCNSS_qcom_wlan_nv.bin \
     device/qcom/msm8953_32/WCNSS_wlan_dictionary.dat:persist/WCNSS_wlan_dictionary.dat
+else
+PRODUCT_COPY_FILES += \
+    device/qcom/msm8953_32/wlan_config/wpa_supplicant.conf:system/etc/wifi/wpa_supplicant.conf \
+    device/qcom/msm8953_32/wlan_config/wpa_supplicant_overlay.conf:system/etc/wifi/wpa_supplicant_overlay.conf \
+    device/qcom/msm8953_32/wlan_config/p2p_supplicant_overlay.conf:system/etc/wifi/p2p_supplicant_overlay.conf \
+    device/qcom/msm8953_32/wlan_config/WCNSS_qcom_cfg.ini:system/etc/firmware/wlan/qca_cld/WCNSS_qcom_cfg.ini
+endif
 
 ifneq ($(TARGET_DISABLE_DASH), true)
     PRODUCT_BOOT_JARS += qcmediaplayer
