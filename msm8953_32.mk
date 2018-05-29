@@ -11,7 +11,15 @@ TARGET_DISABLE_DASH := true
 endif
 
 DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8953_32/overlay
+ifeq ($(SD624_SOM_SUPPORT),true)
+DEVICE_PACKAGE_OVERLAYS += device/qcom/msm8953_32/bluetooth_iot_overlay
+endif
+
+ifeq ($(SD624_SOM_SUPPORT),true)
+BOARD_HAVE_QCOM_FM := false
+else
 BOARD_HAVE_QCOM_FM := true
+endif
 
 TARGET_USES_NQ_NFC := true
 
@@ -69,6 +77,24 @@ PRODUCT_PROPERTY_OVERRIDES += \
        dalvik.vm.heapminfree=6m \
        dalvik.vm.heapstartsize=14m
 $(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
+
+ifeq ($(SD624_SOM_SUPPORT),true)
+
+PRODUCT_PROPERTY_OVERRIDES += \
+        qcom.bluetooth.soc=naples_uart \
+        ro.bluetooth.emb_wp_mode=false \
+        ro.bluetooth.wipower=false
+
+PRODUCT_PROPERTY_OVERRIDES += \
+        persist.service.bt.hfp.client=true \
+        persist.service.bt.a2dp.sink=true \
+        persist.service.bt.avrcp.controller=true
+
+PRODUCT_PROPERTY_OVERRIDES += \
+        persist.service.bt.isiotproduct=true
+
+endif
+
 $(call inherit-product, device/qcom/common/common.mk)
 
 PRODUCT_NAME := msm8953_32
