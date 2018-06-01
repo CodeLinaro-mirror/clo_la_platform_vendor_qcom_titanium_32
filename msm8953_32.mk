@@ -234,9 +234,6 @@ PRODUCT_COPY_FILES += \
     device/qcom/msm8953_32/WCNSS_wlan_dictionary.dat:persist/WCNSS_wlan_dictionary.dat
 else
 PRODUCT_COPY_FILES += \
-    device/qcom/msm8953_32/wlan_config/wpa_supplicant.conf:system/etc/wifi/wpa_supplicant.conf \
-    device/qcom/msm8953_32/wlan_config/wpa_supplicant_overlay.conf:system/etc/wifi/wpa_supplicant_overlay.conf \
-    device/qcom/msm8953_32/wlan_config/p2p_supplicant_overlay.conf:system/etc/wifi/p2p_supplicant_overlay.conf \
     device/qcom/msm8953_32/wlan_config/WCNSS_qcom_cfg.ini:system/etc/firmware/wlan/qca_cld/WCNSS_qcom_cfg.ini
 endif
 
