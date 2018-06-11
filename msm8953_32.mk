@@ -1,3 +1,7 @@
+# Enable AVB 2.0
+ifneq ($(wildcard kernel/msm-4.9),)
+BOARD_AVB_ENABLE := true
+endif
 TARGET_USES_AOSP := true
 TARGET_USES_AOSP_FOR_AUDIO := false
 TARGET_USES_QCOM_BSP := false
@@ -7,9 +11,27 @@ TARGET_DISABLE_DASH := true
 endif
 
 DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8953_32/overlay
+ifeq ($(SD624_SOM_SUPPORT),true)
+DEVICE_PACKAGE_OVERLAYS += device/qcom/msm8953_32/bluetooth_iot_overlay
+endif
+
+ifeq ($(SD624_SOM_SUPPORT),true)
+BOARD_HAVE_QCOM_FM := false
+else
 BOARD_HAVE_QCOM_FM := true
+endif
+
 TARGET_USES_NQ_NFC := true
-TARGET_KERNEL_VERSION := 3.18
+
+ifneq ($(wildcard kernel/msm-3.18),)
+    TARGET_KERNEL_VERSION := 3.18
+    $(warning "Build with 3.18 kernel.")
+else ifneq ($(wildcard kernel/msm-4.9),)
+    TARGET_KERNEL_VERSION := 4.9
+    $(warning "Build with 4.9 kernel")
+else
+    $(warning "Unknown kernel")
+endif
 
 TARGET_ENABLE_QC_AV_ENHANCEMENTS := true
 
@@ -30,7 +52,7 @@ ENABLE_AB ?= false
 # Enable features in video HAL that can compile only on this platform
 TARGET_USES_MEDIA_EXTENSIONS := true
 
-include $(QCPATH)/common/config/qtic-config.mk
+-include $(QCPATH)/common/config/qtic-config.mk
 
 # media_profiles and media_codecs xmls for msm8953
 ifeq ($(TARGET_ENABLE_QC_AV_ENHANCEMENTS), true)
@@ -55,6 +77,24 @@ PRODUCT_PROPERTY_OVERRIDES += \
        dalvik.vm.heapminfree=6m \
        dalvik.vm.heapstartsize=14m
 $(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
+
+ifeq ($(SD624_SOM_SUPPORT),true)
+
+PRODUCT_PROPERTY_OVERRIDES += \
+        qcom.bluetooth.soc=naples_uart \
+        ro.bluetooth.emb_wp_mode=false \
+        ro.bluetooth.wipower=false
+
+PRODUCT_PROPERTY_OVERRIDES += \
+        persist.service.bt.hfp.client=true \
+        persist.service.bt.a2dp.sink=true \
+        persist.service.bt.avrcp.controller=true
+
+PRODUCT_PROPERTY_OVERRIDES += \
+        persist.service.bt.isiotproduct=true
+
+endif
+
 $(call inherit-product, device/qcom/common/common.mk)
 
 PRODUCT_NAME := msm8953_32
@@ -77,9 +117,11 @@ PRODUCT_COPY_FILES += \
     device/qcom/msm8953_32/seccomp/mediaextractor-seccomp.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediaextractor.policy
 
 # Vibrator
+ifneq ($(SD624_SOM_SUPPORT), true)
 PRODUCT_PACKAGES += \
     android.hardware.vibrator@1.0-impl \
     android.hardware.vibrator@1.0-service
+endif
 
 # Power
 PRODUCT_PACKAGES += \
@@ -91,6 +133,12 @@ PRODUCT_PACKAGES += \
 PRODUCT_BOOT_JARS += qcom.fmradio
 
 DEVICE_MANIFEST_FILE := device/qcom/msm8953_32/manifest.xml
+
+#Disable vibrator for OpenQ 624
+ifneq ($(SD624_SOM_SUPPORT), true)
+  DEVICE_MANIFEST_FILE += device/qcom/msm8953_32/vibrator.xml
+endif
+
 DEVICE_MATRIX_FILE   := device/qcom/common/compatibility_matrix.xml
 
 
@@ -173,16 +221,25 @@ PRODUCT_PACKAGES += libSubSystemShutdown
 
 PRODUCT_PACKAGES += wcnss_service
 
+# FBE support
+PRODUCT_COPY_FILES += \
+device/qcom/msm8953_32/init.qti.qseecomd.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.qti.qseecomd.sh
+
 # MSM IRQ Balancer configuration file
 PRODUCT_COPY_FILES += \
     device/qcom/msm8953_32/msm_irqbalance.conf:$(TARGET_COPY_OUT_VENDOR)/etc/msm_irqbalance.conf \
     device/qcom/msm8953_32/msm_irqbalance_little_big.conf:$(TARGET_COPY_OUT_VENDOR)/etc/msm_irqbalance_little_big.conf
 
 #wlan driver
+ifneq ($(SD624_SOM_SUPPORT), true)
 PRODUCT_COPY_FILES += \
     device/qcom/msm8953_32/WCNSS_qcom_cfg.ini:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/WCNSS_qcom_cfg.ini \
     device/qcom/msm8953_32/WCNSS_qcom_wlan_nv.bin:persist/WCNSS_qcom_wlan_nv.bin \
     device/qcom/msm8953_32/WCNSS_wlan_dictionary.dat:persist/WCNSS_wlan_dictionary.dat
+else
+PRODUCT_COPY_FILES += \
+    device/qcom/msm8953_32/wlan_config/WCNSS_qcom_cfg.ini:system/etc/firmware/wlan/qca_cld/WCNSS_qcom_cfg.ini
+endif
 
 ifneq ($(TARGET_DISABLE_DASH), true)
     PRODUCT_BOOT_JARS += qcmediaplayer
@@ -238,13 +295,6 @@ PRODUCT_PACKAGES += \
 # Sensor HAL conf file
 PRODUCT_COPY_FILES += \
      device/qcom/msm8953_32/sensors/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf
-
-# Disable Verity boot feature
-PRODUCT_SUPPORTS_VERITY := true
-PRODUCT_SYSTEM_VERITY_PARTITION := /dev/block/bootdevice/by-name/system
-ifeq ($(ENABLE_VENDOR_IMAGE), true)
-PRODUCT_VENDOR_VERITY_PARTITION := /dev/block/bootdevice/by-name/vendor
-endif
 
 # Enable logdumpd service only for non-perf bootimage
 ifeq ($(findstring perf,$(KERNEL_DEFCONFIG)),)
@@ -304,3 +354,10 @@ PRODUCT_PACKAGES += update_engine \
 #Boot control HAL test app
 PRODUCT_PACKAGES_DEBUG += bootctl
 endif
+# When AVB 2.0 is enabled, dm-verity is enabled differently,
+# below definitions are only required for AVB 1.0
+ifeq ($(BOARD_AVB_ENABLE),false)
+# dm-verity definitions
+  PRODUCT_SUPPORTS_VERITY := true
+endif
+
