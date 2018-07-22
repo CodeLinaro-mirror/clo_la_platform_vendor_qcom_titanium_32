@@ -30,6 +30,11 @@ endif
 BOARD_USES_GENERIC_AUDIO := true
 
 -include $(QCPATH)/common/msm8953_32/BoardConfigVendor.mk
+
+ifeq ($(SD624_SOM_SUPPORT),true)
+BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := device/qcom/msm8953_32/bluetooth_iot_overlay
+endif
+
 TARGET_COMPILE_WITH_MSM_KERNEL := true
 TARGET_KERNEL_APPEND_DTB := true
 #TODO: Fix-me: Setting TARGET_HAVE_HDMI_OUT to false
