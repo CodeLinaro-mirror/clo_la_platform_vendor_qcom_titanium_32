@@ -14,6 +14,7 @@ DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8953_32/overlay
 
 ifeq ($(SD624_SOM_SUPPORT),true)
 BOARD_HAVE_QCOM_FM := false
+BOARD_HAS_ATH_WLAN_AR6320 := true
 else
 BOARD_HAVE_QCOM_FM := true
 endif
