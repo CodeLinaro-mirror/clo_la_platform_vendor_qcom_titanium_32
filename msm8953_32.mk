@@ -11,12 +11,10 @@ TARGET_DISABLE_DASH := true
 endif
 
 DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8953_32/overlay
-ifeq ($(SD624_SOM_SUPPORT),true)
-DEVICE_PACKAGE_OVERLAYS += device/qcom/msm8953_32/bluetooth_iot_overlay
-endif
 
 ifeq ($(SD624_SOM_SUPPORT),true)
 BOARD_HAVE_QCOM_FM := false
+BOARD_HAS_ATH_WLAN_AR6320 := true
 else
 BOARD_HAVE_QCOM_FM := true
 endif
@@ -95,6 +93,10 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 endif
 
+ifeq ($(SD624_SOM_SUPPORT),true)
+PRODUCT_PACKAGE_OVERLAYS += device/qcom/msm8953_32/bluetooth_iot_overlay
+endif
+
 $(call inherit-product, device/qcom/common/common.mk)
 
 PRODUCT_NAME := msm8953_32
@@ -166,6 +168,35 @@ PRODUCT_COPY_FILES += \
 
 # Audio configuration file
 -include $(TOPDIR)hardware/qcom/audio/configs/msm8953/msm8953.mk
+
+#Audio DLKM
+ifeq ($(TARGET_KERNEL_VERSION), 4.9)
+AUDIO_DLKM := audio_apr.ko
+AUDIO_DLKM += audio_q6_notifier.ko
+AUDIO_DLKM += audio_adsp_loader.ko
+AUDIO_DLKM += audio_q6.ko
+AUDIO_DLKM += audio_usf.ko
+AUDIO_DLKM += audio_pinctrl_wcd.ko
+AUDIO_DLKM += audio_swr.ko
+AUDIO_DLKM += audio_wcd_core.ko
+AUDIO_DLKM += audio_swr_ctrl.ko
+AUDIO_DLKM += audio_wsa881x.ko
+AUDIO_DLKM += audio_wsa881x_analog.ko
+AUDIO_DLKM += audio_platform.ko
+AUDIO_DLKM += audio_cpe_lsm.ko
+AUDIO_DLKM += audio_hdmi.ko
+AUDIO_DLKM += audio_stub.ko
+AUDIO_DLKM += audio_wcd9xxx.ko
+AUDIO_DLKM += audio_mbhc.ko
+AUDIO_DLKM += audio_wcd9335.ko
+AUDIO_DLKM += audio_wcd_cpe.ko
+AUDIO_DLKM += audio_digital_cdc.ko
+AUDIO_DLKM += audio_analog_cdc.ko
+AUDIO_DLKM += audio_native.ko
+AUDIO_DLKM += audio_machine_sdm450.ko
+AUDIO_DLKM += audio_machine_ext_sdm450.ko
+PRODUCT_PACKAGES += $(AUDIO_DLKM)
+endif
 
 PRODUCT_PACKAGES += android.hardware.media.omx@1.0-impl
 
