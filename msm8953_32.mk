@@ -11,12 +11,10 @@ TARGET_DISABLE_DASH := true
 endif
 
 DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8953_32/overlay
-ifeq ($(SD624_SOM_SUPPORT),true)
-DEVICE_PACKAGE_OVERLAYS += device/qcom/msm8953_32/bluetooth_iot_overlay
-endif
 
 ifeq ($(SD624_SOM_SUPPORT),true)
 BOARD_HAVE_QCOM_FM := false
+BOARD_HAS_ATH_WLAN_AR6320 := true
 else
 BOARD_HAVE_QCOM_FM := true
 endif
@@ -93,6 +91,10 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_PROPERTY_OVERRIDES += \
         persist.service.bt.isiotproduct=true
 
+endif
+
+ifeq ($(SD624_SOM_SUPPORT),true)
+PRODUCT_PACKAGE_OVERLAYS += device/qcom/msm8953_32/bluetooth_iot_overlay
 endif
 
 $(call inherit-product, device/qcom/common/common.mk)
