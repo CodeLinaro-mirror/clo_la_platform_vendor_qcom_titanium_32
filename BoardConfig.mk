@@ -275,3 +275,11 @@ BOARD_SYSTEMSDK_VERSIONS :=28
 BOARD_VNDK_VERSION := current
 TARGET_USES_64_BIT_BINDER := true
 endif
+
+
+#################################################################################
+# This is the End of BoardConfig.mk file.
+# Now, Pickup other split Board.mk files:
+#################################################################################
+-include vendor/qcom/defs/board-defs/legacy/*.mk
+#################################################################################
