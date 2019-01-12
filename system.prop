@@ -248,3 +248,33 @@ camera.lowpower.record.enable=1
 #properties for limiting preview size in camera
 camera.display.umax=1920x1080
 camera.display.lmax=1280x720
+
+sdm.reserve_dma_rotation 1
+
+#4k_playback
+vidc.disable.split.mode 1
+
+#Audio timestamp adjust
+persist.qmmf.timestamp.adjust 60000
+
+#Rescaler Optimization set as Neon
+persist.qmmf.rescaler.type Neon
+
+#Bayer LCAC setprop
+persist.camera.raw.fmt 55
+persist.qmmf.postproc.mipi_raw 1
+
+#LTM setprop
+persist.qmmf.pp.skip.first 1
+
+#Enable static buffer allocation
+persist.qmmf.static.mem.alloc 1
+
+#Set encoder in turbo mode for 4k, 1440p50 and 1440p60
+qmmf.venus.turbo.enable 1
+
+#Disable the smooth zoom by default.
+persist.qmmf.zoom.step 0
+
+#Rescaler property for 1080p
+persist.qmmf.rescaler.ar_pre 1
