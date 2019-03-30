@@ -28,6 +28,8 @@ else
     $(warning "Unknown kernel")
 endif
 BOARD_USES_GENERIC_AUDIO := true
+# TODO(b/124534788): Temporarily allow eng and debug LOCAL_MODULE_TAGS
+BUILD_BROKEN_ENG_DEBUG_TAGS:=true
 
 -include $(QCPATH)/common/msm8953_32/BoardConfigVendor.mk
 TARGET_COMPILE_WITH_MSM_KERNEL := true
