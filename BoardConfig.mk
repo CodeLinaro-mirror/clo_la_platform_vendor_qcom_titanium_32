@@ -41,7 +41,9 @@ BUILD_BROKEN_ENG_DEBUG_TAGS:=true
 
 -include $(QCPATH)/common/msm8953_32/BoardConfigVendor.mk
 TARGET_COMPILE_WITH_MSM_KERNEL := true
+#Enable appended dtb
 TARGET_KERNEL_APPEND_DTB := true
+
 #TODO: Fix-me: Setting TARGET_HAVE_HDMI_OUT to false
 # to get rid of compilation error.
 TARGET_HAVE_HDMI_OUT := false
@@ -286,10 +288,17 @@ BOARD_VNDK_VERSION := current
 TARGET_USES_64_BIT_BINDER := true
 endif
 
-
+ifeq ($(BOARD_KERNEL_SEPARATED_DTBO), true)
 # Set Header version for bootimage
+ifneq ($(strip $(TARGET_KERNEL_APPEND_DTB)),true)
+#Enable dtb in boot image and Set Header version
+BOARD_INCLUDE_DTB_IN_BOOTIMG := true
+BOARD_BOOTIMG_HEADER_VERSION := 2
+else
 BOARD_BOOTIMG_HEADER_VERSION := 1
+endif
 BOARD_MKBOOTIMG_ARGS := --header_version $(BOARD_BOOTIMG_HEADER_VERSION)
+endif
 
 ifneq ($(ENABLE_AB),true)
   ifeq ($(BOARD_KERNEL_SEPARATED_DTBO),true)
