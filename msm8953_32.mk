@@ -28,6 +28,7 @@ ifneq ($(wildcard kernel/msm-4.9),)
     BOARD_AVB_VBMETA_SYSTEM_ALGORITHM := SHA256_RSA2048
     BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
     BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
+    $(call inherit-product, build/make/target/product/gsi_keys.mk)
   endif
 endif
 
