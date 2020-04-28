@@ -177,6 +177,7 @@ PRODUCT_COPY_FILES += \
 
 # Audio configuration file
 -include $(TOPDIR)hardware/qcom/audio/configs/msm8953/msm8953.mk
+-include $(TOPDIR)vendor/qcom/opensource/audio-hal/primary-hal/configs/msm8953/msm8953.mk
 
 USE_LIB_PROCESS_GROUP := true
 
@@ -409,12 +410,6 @@ PRODUCT_HOST_PACKAGES += \
 
 #Boot control HAL test app
 PRODUCT_PACKAGES_DEBUG += bootctl
-
-PRODUCT_STATIC_BOOT_CONTROL_HAL := \
-  bootctrl.msm8953 \
-  librecovery_updater_msm \
-  libz \
-  libcutils
 
 PRODUCT_PACKAGES += \
   update_engine_sideload

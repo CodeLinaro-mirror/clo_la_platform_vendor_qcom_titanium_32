@@ -52,13 +52,15 @@ else
 endif
 ### Dynamic partition Handling
 
-BUILD_BROKEN_ANDROIDMK_EXPORTS :=true
-BUILD_BROKEN_DUP_COPY_HEADERS :=true
-BUILD_BROKEN_DUP_RULES :=true
-BUILD_BROKEN_PHONY_TARGETS :=true
+BUILD_BROKEN_PREBUILT_ELF_FILES := true
+BUILD_BROKEN_DUP_RULES := true
+BUILD_BROKEN_USES_BUILD_HOST_SHARED_LIBRARY := true
+BUILD_BROKEN_USES_BUILD_HOST_STATIC_LIBRARY := true
+BUILD_BROKEN_USES_BUILD_HOST_EXECUTABLE := true
+BUILD_BROKEN_USES_BUILD_COPY_HEADERS := true
 
-TEMPORARY_DISABLE_PATH_RESTRICTIONS := true
-export TEMPORARY_DISABLE_PATH_RESTRICTIONS
+BUILD_BROKEN_NINJA_USES_ENV_VARS := SDCLANG_AE_CONFIG SDCLANG_CONFIG SDCLANG_SA_ENABLED SDCLANG_CONFIG_AOSP
+BUILD_BROKEN_NINJA_USES_ENV_VARS += TEMPORARY_DISABLE_PATH_RESTRICTIONS
 
 ifeq ($(TARGET_ARCH),)
 TARGET_ARCH := arm
@@ -66,13 +68,11 @@ endif
 ifneq ($(wildcard kernel/msm-3.18),)
     TARGET_KERNEL_CROSS_COMPILE_PREFIX := $(PWD)/prebuilts/gcc/linux-x86/arm/arm-eabi-4.8/bin/arm-eabi-
 else ifneq ($(wildcard kernel/msm-4.9),)
-    TARGET_KERNEL_CROSS_COMPILE_PREFIX := arm-linux-androidkernel-
+    TARGET_KERNEL_CROSS_COMPILE_PREFIX := $(shell pwd)/prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4.9/bin/arm-linux-androidkernel-
 else
     $(warning "Unknown kernel")
 endif
 BOARD_USES_GENERIC_AUDIO := true
-# TODO(b/124534788): Temporarily allow eng and debug LOCAL_MODULE_TAGS
-BUILD_BROKEN_ENG_DEBUG_TAGS:=true
 
 -include $(QCPATH)/common/msm8953_32/BoardConfigVendor.mk
 TARGET_COMPILE_WITH_MSM_KERNEL := true
@@ -146,6 +146,13 @@ else
 BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_CACHEIMAGE_PARTITION_SIZE := 268435456
 TARGET_RECOVERY_UPDATER_LIBS += librecovery_updater_msm
+# Enable System As Root even for non-A/B
+ifeq ($(BOARD_AVB_ENABLE), true)
+   BOARD_AVB_RECOVERY_KEY_PATH := external/avb/test/data/testkey_rsa4096.pem
+   BOARD_AVB_RECOVERY_ALGORITHM := SHA256_RSA4096
+   BOARD_AVB_RECOVERY_ROLLBACK_INDEX := 1
+   BOARD_AVB_RECOVERY_ROLLBACK_INDEX_LOCATION := 1
+endif
 endif
 
 ifneq ($(wildcard kernel/msm-3.18),)
@@ -286,9 +293,9 @@ TARGET_BOARD_SUFFIX := _32
 #MALLOC_SVELTE := true
 
 #Enable HW based full disk encryption
-TARGET_HW_DISK_ENCRYPTION := true
+#TARGET_HW_DISK_ENCRYPTION := true
 
-TARGET_HW_DISK_ENCRYPTION_PERF := false
+#TARGET_HW_DISK_ENCRYPTION_PERF := false
 
 # Enable sensor multi HAL
 USE_SENSOR_MULTI_HAL := true
@@ -313,8 +320,6 @@ ifneq ($(TARGET_USES_AOSP),true)
     endif
   endif
 endif
-
-BOARD_HAL_STATIC_LIBRARIES := libhealthd.msm
 
 ifeq ($(strip $(TARGET_KERNEL_VERSION)), 4.9)
 PMIC_QG_SUPPORT := true
