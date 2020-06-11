@@ -74,6 +74,7 @@ else
     $(warning "Unknown kernel")
 endif
 BOARD_USES_GENERIC_AUDIO := true
+BOARD_DO_NOT_STRIP_VENDOR_MODULES := true
 
 -include $(QCPATH)/common/msm8953_32/BoardConfigVendor.mk
 TARGET_COMPILE_WITH_MSM_KERNEL := true
