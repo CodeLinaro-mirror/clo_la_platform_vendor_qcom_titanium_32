@@ -295,9 +295,9 @@ TARGET_BOARD_SUFFIX := _32
 #MALLOC_SVELTE := true
 
 #Enable HW based full disk encryption
-#TARGET_HW_DISK_ENCRYPTION := true
+TARGET_HW_DISK_ENCRYPTION := true
 
-#TARGET_HW_DISK_ENCRYPTION_PERF := false
+TARGET_HW_DISK_ENCRYPTION_PERF := true
 
 # Enable sensor multi HAL
 USE_SENSOR_MULTI_HAL := true
