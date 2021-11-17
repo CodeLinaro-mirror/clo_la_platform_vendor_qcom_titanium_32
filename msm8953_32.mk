@@ -18,6 +18,9 @@ ifeq ($(strip $(BOARD_DYNAMIC_PARTITION_ENABLE)),true)
   endif
 endif
 
+TARGET_BOARD_PLATFORM := msm8953
+TARGET_BOARD_SUFFIX := _32
+
 # Enable AVB 2.0
 ifneq ($(wildcard kernel/msm-4.9),)
   BOARD_AVB_ENABLE := true
